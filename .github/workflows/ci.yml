@@ -162,7 +162,7 @@ jobs:
         context: ./creditos-api/backend
         file: ./creditos-api/backend/Dockerfile
         push: true
-        tags: ghcr.io/futurodevjunior/apispring:${{ github.sha }}
+        tags: ghcr.io/glferreira-devsecops/apispring:${{ github.sha }}
         provenance: false
         outputs: type=registry
         cache-from: type=gha
@@ -180,7 +180,7 @@ jobs:
         file: ./creditos-api/frontend/creditos-ui/Dockerfile
         push: true
         platforms: linux/amd64
-        tags: ghcr.io/futurodevjunior/apispring-ui:${{ github.sha }}
+        tags: ghcr.io/glferreira-devsecops/apispring-ui:${{ github.sha }}
         provenance: false
         outputs: type=registry
         cache-from: type=gha
@@ -207,7 +207,7 @@ jobs:
     - name: Run Trivy vulnerability scanner
       uses: aquasecurity/trivy-action@0.20.0
       with:
-        image-ref: ghcr.io/futurodevjunior/apispring:${{ github.sha }}
+        image-ref: ghcr.io/glferreira-devsecops/apispring:${{ github.sha }}
         format: 'sarif'
         output: 'trivy-results.sarif'
         exit-code: '1'
